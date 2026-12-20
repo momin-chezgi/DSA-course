@@ -48,6 +48,15 @@ T(j) = j(j+1)/2 , j=1,2,...,m
 
 To see the proof you can check the [link](https://math.stackexchange.com/questions/3491464/triangular-numbers-textmod-2n-as-a-permutation-of-0-1-2-dots-2n-1?noredirect=1&lq=1#1)
 
+## Where to choose
++ High load factors: When the load factor exceeds about 50%.
++ Frequent Deletions
+
+## Real-world use cases
++ Compiler symbol tables
++ Python Dict and Sets
++ Embedded systems and game engines
+
 ### Resources:
 + GeeksforGeeks website
 + YT video: "Quadratic Probing for Conflict Resolution in Hash Tables" from Arpit Behayani [(link)](https://www.youtube.com/watch?v=F-8pWiJv8ik)
