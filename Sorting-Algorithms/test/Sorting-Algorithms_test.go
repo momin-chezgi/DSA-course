@@ -9,6 +9,7 @@ import (
 
 	"sortingAlgortihms/bogo"
 	"sortingAlgortihms/bubble"
+	"sortingAlgortihms/counting"
 	"sortingAlgortihms/insertion"
 	"sortingAlgortihms/selection"
 )
@@ -24,6 +25,7 @@ func TestSortingAlgorithms(t *testing.T) {
 		{"Bogo", bogo.Sort},
 		{"Insertion", insertion.Sort},
 		{"Selection", selection.Sort},
+		{"Counting", counting.Sort},
 	}
 
 	for _, n := range arrayLengths {
@@ -33,6 +35,7 @@ func TestSortingAlgorithms(t *testing.T) {
 				original[i] = rand.IntN(20000)
 			}
 
+			fmt.Println(original)
 			for _, algorithm := range algorithms {
 
 				t.Run(algorithm.name, func(t *testing.T) {
