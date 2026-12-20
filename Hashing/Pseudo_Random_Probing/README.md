@@ -13,6 +13,7 @@ Go over the `i` from 1 to `l` to look an empty cell.
 
 > The point is that we should not change the `r` array and it should be constant. As we said in the "Why "pseudo"" note.
 
+Look at the [`ADT`](ADT.py) file to see the detailed implementation
 
 ### Resources:
 + Virginia Tech: https://research.cs.vt.edu/AVresearch/hashing/pseudo.php 
