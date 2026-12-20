@@ -1,6 +1,6 @@
 # The implementation of ADT the etriangular number probe open addressing
 
-class QPHash_table:
+class QP_Hash_Table:
     _table: list[tuple[int, bool]]
     _l: int
 
