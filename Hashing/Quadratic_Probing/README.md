@@ -1,8 +1,9 @@
+We have already discussed linear probing implementation.
 + Linear probing performs better with memory locality (in CPU caches)
-Why? Because the memory fetcher likes to fetch adjacent components of data, and fetching a line with a lot of empty cells is not desired. 
+> Why? Because the memory fetcher likes to fetch adjacent components of data, and fetching a line with a lot of empty cells is not desired. 
 
 ## Quadratic probing
-Quadratic probing is an open-addressing scheme where we look for the i2'th slot in the i'th iteration if the given hash value x collides in the hash table. We have already discussed linear probing implementation.
+Quadratic probing is an open-addressing scheme where we look for the i2'th slot in the i'th iteration if the given hash value x collides in the hash table.
 
 How is Quadratic Probing done? 
 
@@ -34,6 +35,18 @@ Iterate over the hash table to next power of 2 of table size. For example if tab
 hash(x) =  [hash(x)  + (j + j*j)/2] % (Next power of 2 of table size)
 
 Look at the [`triangular_number_probe.py`](triangular_number_probe.py) to see how it works
+
+The complexity for these two algorithms are the same, the triangular number probe avoids mentioned exception.
+
+> How does triangular number avoid that? Let's show the theorem behind that:
+#### Claim:
+let `m = 2^k` Consider the sequence:
+```
+T(j) = j(j+1)/2 , j=1,2,...,m
+```
+`T(1), T(2), ..., T(m)` is a permutation of `{0,1,2,...,m}`
+
+To see the proof you can check the [link](https://math.stackexchange.com/questions/3491464/triangular-numbers-textmod-2n-as-a-permutation-of-0-1-2-dots-2n-1?noredirect=1&lq=1#1)
 
 ### Resources:
 + GeeksforGeeks website
