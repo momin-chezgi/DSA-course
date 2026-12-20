@@ -2,42 +2,44 @@
 
 class QP_Hash_Table:
     _table: list[tuple[int, bool]]
-    _l: int
+    _size: int
 
     def __init__(self, l):
         if l <= 0:
             raise ValueError("the length of the _table should be positive")
-        self._l = l 
+        self._size = l 
         self._table = [(-1, False) for _ in range(l)]
 
     def Insert(self, a):
-        hashVal = a % self._l
+        hashVal = a % self._size
         if not self._table[hashVal][1]:
             self._table[hashVal] = (a, True)
         else:
-            m = self.nextPowerOf2(self._l)
+            m = self.nextPowerOf2(self._size)
 
             for j in range(1,m+1):
                 T_j = (hashVal + (j+j*j)//2) % m
 
-                if T_j >= self._l:
+                if T_j >= self._size:
                     continue
 
                 if not self._table[T_j][1]:
                     self._table[T_j] = (a, True)
-                    break
+                    return
+            
+            raise ValueError("hash table is full")
 
     def Get(self, a):
-        hashVal = a % self._l
+        hashVal = a % self._size
         if self._table[hashVal] == (a, True):
             return hashVal
         else:
-            m = self.nextPowerOf2(self._l)
+            m = self.nextPowerOf2(self._size)
 
             for j in range(1,m+1):
                 T_j = (hashVal + (j+j*j)//2) % m
 
-                if T_j >= self._l:
+                if T_j >= self._size:
                     continue
 
                 if self._table[T_j] == (a, True):
@@ -46,16 +48,16 @@ class QP_Hash_Table:
             return -1
 
     def Delete(self, a):
-        hashVal = a % self._l
+        hashVal = a % self._size
         if self._table[hashVal] == (a, True):
             self._table[hashVal] = (-1, False)
         else:
-            m = self.nextPowerOf2(self._l)
+            m = self.nextPowerOf2(self._size)
 
             for j in range(1,m+1):
                 T_j = (hashVal + (j+j*j)//2) % m
 
-                if T_j >= self._l:
+                if T_j >= self._size:
                     continue
 
                 if self._table[T_j] == (a, True):
@@ -67,7 +69,7 @@ class QP_Hash_Table:
 
     @property
     def size(self):
-        return self._l
+        return self._size
     
     @staticmethod
     def nextPowerOf2(m):
@@ -84,7 +86,7 @@ class QP_Hash_Table:
 
 
 if __name__ == "__main__":
-    ht = QPHash_table(11)
+    ht = QP_Hash_Table(11)
     ht.Insert(21)
     print(ht.table)
     ht.Insert(10)
