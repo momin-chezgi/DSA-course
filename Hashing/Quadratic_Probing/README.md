@@ -20,9 +20,20 @@ Example:
 ![picture 4](Quadratic-Probing-4.webp)
 
 
-Look at the `first_implementation.py` to see the first way to write quadratic probing insertion
-[This](first_implementation.py) implementation of quadratic probing does not guarantee that we will always be able to use a hash table empty slot. It might happen that some entries do not get a slot even if there is a slot available.
+Look at the `simple_quadratic_probing.py` to see the first way to write quadratic probing insertion
+[This](simple_quadratic_probing.py) implementation of quadratic probing does not guarantee that we will always be able to use a hash table empty slot. It might happen that some entries do not get a slot even if there is a slot available.
 Let's consider the input array [21, 10, 32, 43, 54, 65, 87, 76] and a table size 11; we get the output as [10, -1, 65, 32, 54, -1, -1, -1, 43, -1, 21] which means the items 87 and 76 never get a slot. To make sure that elements get filled, we need to have a higher table size.
+
+> Why? Because e.g. j^2 mod 11 covers only these numbers: {0, 1, 3, 4, 5, 9}. (You can write down some `j`'s and figure out that point)
+
+## Triangular number probing
+A hash table can be fully utilized using the below idea.
+
+Iterate over the hash table to next power of 2 of table size. For example if table size is 11, then iterate 16 times.  And iterate over the hash table using the below formula 
+
+hash(x) =  [hash(x)  + (j + j*j)/2] % (Next power of 2 of table size)
+
+Look at the [`triangular_number_probe.py`](triangular_number_probe.py) to see how it works
 
 ### Resources:
 + GeeksforGeeks website
