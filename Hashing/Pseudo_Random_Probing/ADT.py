@@ -59,7 +59,7 @@ class PR_Hash_Table:
             for i in range(self._size):
                 idx = (hashVal + self._r[i]) % self._size
                 if self._table[idx] == (a, True):
-                    self._table[idx ] = (-1, False)
+                    self._table[idx] = (-1, False)
                     break
 
 
@@ -81,3 +81,7 @@ if __name__ == "__main__":
     print(ht.table)
     ht.Insert(76)
     print(ht.table)
+# The complexity:
+# Best case: O(1)
+# Expected case: O(1) (Very good for moderate load factor)
+# Worst case: O(n)
