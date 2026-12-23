@@ -31,6 +31,8 @@ if __name__ == "__main__":
     # Output:
     # 73 -1 101 -1 92 -1 50 700 85 -1 76 
 
-# Time Complexity: O(n * l),
-#  n: Number of the inserted elements (the length of the array)
-#  l: The size of the hash table
+# Time Complexity:
+# Best case: O(1)
+# Expected case: O(1)
+# Worst case: O(n)
+#  n: Number of the keys
