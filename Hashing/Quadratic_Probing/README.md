@@ -36,17 +36,17 @@ hash(x) =  [hash(x)  + (j + j*j)/2] % (Next power of 2 of table size)
 
 Look at the [`triangular_number_probe.py`](triangular_number_probe.py) to see how it works
 
-The complexity for these two algorithms are the same, the triangular number probe avoids mentioned exception.
+The complexity for these two algorithms are the same; the triangular number probe avoids the mentioned exception.
 
-> How does triangular number avoid that? Let's show the theorem behind that:
+> How does the triangular number avoid that? Let's show the theorem behind that:
 #### Claim:
-let `m = 2^k` Consider the sequence:
+Let`m = 2^k`. Consider the sequence:
 ```
 T(j) = j(j+1)/2 , j=1,2,...,m
 ```
 `T(1), T(2), ..., T(m)` is a permutation of `{0,1,2,...,m}`
 
-To see the proof you can check the [link](https://math.stackexchange.com/questions/3491464/triangular-numbers-textmod-2n-as-a-permutation-of-0-1-2-dots-2n-1?noredirect=1&lq=1#1)
+To see the proof, you can check the [link](https://math.stackexchange.com/questions/3491464/triangular-numbers-textmod-2n-as-a-permutation-of-0-1-2-dots-2n-1?noredirect=1&lq=1#1)
 
 ## Where to choose
 + High load factors: When the load factor exceeds about 50%.
@@ -56,6 +56,8 @@ To see the proof you can check the [link](https://math.stackexchange.com/questio
 + Compiler symbol tables
 + Python Dict and Sets
 + Embedded systems and game engines
+
+The complexity of the algorithm is commented in the code. For more reading, you can see [this paper](https://drops.dagstuhl.de/storage/00lipics/lipics-vol297-icalp2024/LIPIcs.ICALP.2024.103/LIPIcs.ICALP.2024.103.pdf#1)
 
 ### Resources:
 + GeeksforGeeks website
