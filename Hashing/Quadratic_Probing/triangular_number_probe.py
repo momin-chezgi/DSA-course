@@ -52,6 +52,4 @@ if __name__ == "__main__":
     quadProbing(table, tsize, arr)
     print(" ".join(map(str, table)))
     # output: 10 87 -1 -1 32 -1 54 65 76 43 21 
-# Time Complexity: O(n * l)
-# n: The number of inputs (the length of the array)
-# l: The size of the hash table.
+# Time Complexity is like simple quadratic probing
